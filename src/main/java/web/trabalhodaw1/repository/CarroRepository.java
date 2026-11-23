@@ -1,5 +1,6 @@
 package web.trabalhodaw1.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.domain.Page;
@@ -14,6 +15,10 @@ import web.trabalhodaw1.model.Carro;
 public interface CarroRepository extends JpaRepository<Carro, Long> {
 
     Page<Carro> findAllByStatus(Status status, Pageable pageable);
+
+    List<Carro> findAllByStatusAndDisponivelTrueOrderByModeloAsc(Status status);
+
+    List<Carro> findAllByStatusOrderByModeloAsc(Status status);
 
     Optional<Carro> findByIdAndStatus(Long id, Status status);
 

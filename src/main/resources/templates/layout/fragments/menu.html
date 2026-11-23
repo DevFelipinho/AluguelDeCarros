@@ -21,8 +21,8 @@
     <button th:replace="~{components/menu-item-button :: menu-item-button('Clientes', ~{::#cliente-icon})}"></button>
 
     <div x-show="open" class="space-y-4 ps-10">
-      <div th:replace="~{components/menu-item-option :: menu-item-option('Cadastrar', @{/}, ~{::#cadastrar-icon})}"></div>
-      <div th:replace="~{components/menu-item-option :: menu-item-option('Pesquisar', @{/}, ~{::#pesquisar-icon})}"></div>
+      <div th:replace="~{components/menu-item-option :: menu-item-option('Cadastrar', @{/clientes/novo}, ~{::#cadastrar-icon})}"></div>
+      <div th:replace="~{components/menu-item-option :: menu-item-option('Pesquisar', @{/clientes}, ~{::#pesquisar-icon})}"></div>
     </div>
   </div>
 
@@ -31,8 +31,8 @@
     <button th:replace="~{components/menu-item-button :: menu-item-button('Aluguéis', ~{::#aluguel-icon})}"></button>
 
     <div x-show="open" class="space-y-4 ps-10">
-      <div th:replace="~{components/menu-item-option :: menu-item-option('Novo Aluguel', @{/}, ~{::#cadastrar-icon})}"></div>
-      <div th:replace="~{components/menu-item-option :: menu-item-option('Pesquisar', @{/}, ~{::#pesquisar-icon})}"></div>
+      <div th:replace="~{components/menu-item-option :: menu-item-option('Novo Aluguel', @{/alugueis/novo}, ~{::#cadastrar-icon})}"></div>
+      <div th:replace="~{components/menu-item-option :: menu-item-option('Pesquisar', @{/alugueis}, ~{::#pesquisar-icon})}"></div>
     </div>
   </div>
 

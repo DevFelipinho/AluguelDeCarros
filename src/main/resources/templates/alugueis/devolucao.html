@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.thymeleaf.org"
+    layout:decorate="~{layout/layoutpadrao}">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no" />
+    <title>Registro de Devolução</title>
+</head>
+
+<body>
+    <!-- conteudo principal -->
+    <main layout:fragment="conteudo" th:fragment="formulario" id="main" class="flex flex-col align-middle w-full m-10">
+
+        <div class="w-full max-w-3xl ms-8">
+            <div class="mb-8">
+                <a th:hx-get="@{/alugueis}" hx-target="#main" hx-push-url="true" class="cursor-pointer text-sm text-blue-600 hover:underline flex items-center gap-1 mb-2">
+                    &larr; Voltar para a lista de aluguéis
+                </a>
+                <h1 class="text-2xl md:text-3xl font-bold text-gray-800">Registrar Devolução de Veículo</h1>
+                <p class="text-sm text-gray-500">Finalização de locação, cálculo do valor total e quitação (Etapa 5)</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-xl border border-gray-200 shadow-sm">
+
+                <!-- Resumo dos Dados do Aluguel -->
+                <div class="p-6 bg-gray-50 rounded-lg border border-gray-200 mb-6">
+                    <h2 class="text-base font-semibold text-gray-800 mb-4 pb-2 border-b border-gray-200">Detalhes da Locação</h2>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-sm">
+                        <div>
+                            <span class="block text-xs text-gray-500 uppercase font-semibold">Código do Aluguel</span>
+                            <span class="font-bold text-gray-800" th:text="${'#' + aluguel.id}">#1</span>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-gray-500 uppercase font-semibold">Cliente</span>
+                            <span class="font-medium text-gray-900" th:text="${aluguel.clienteNome}">João Silva</span>
+                            <span class="block text-xs text-gray-500" th:text="${'CNH: ' + aluguel.clienteCnh}">CNH: 12345678901</span>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-gray-500 uppercase font-semibold">Veículo</span>
+                            <span class="font-medium text-gray-900" th:text="${aluguel.carroMarca + ' ' + aluguel.carroModelo}">Fiat Mobi</span>
+                            <span class="block text-xs font-mono font-bold text-blue-700" th:text="${aluguel.carroPlaca}">ABC-1234</span>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-gray-500 uppercase font-semibold">Data da Retirada</span>
+                            <span class="font-medium text-gray-800" th:text="${#temporals.format(aluguel.dataAluguel, 'dd/MM/yyyy')}">01/10/2026</span>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-gray-500 uppercase font-semibold">Valor da Diária</span>
+                            <span class="font-medium text-gray-900" th:text="${'R$ ' + #numbers.formatDecimal(aluguel.valorDiaria, 1, 'POINT', 2, 'COMMA')}">R$ 95,00</span>
+                        </div>
+                        <div>
+                            <span class="block text-xs text-gray-500 uppercase font-semibold">Status Atual</span>
+                            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-800">
+                                A PAGAR / EM ABERTO
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulário de Devolução -->
+                <form th:action="@{/alugueis/{id}/devolucao(id=${aluguel.id})}" th:method="put" th:object="${aluguelDevolucaoRequest}"
+                      th:hx-put="@{/alugueis/{id}/devolucao(id=${aluguel.id})}">
+
+                    <div class="mb-6">
+                        <div th:replace="~{components/forms :: inputData(
+                                textoLabel='Data de Devolução do Veículo *', 
+                                nomeAtributo='dataRetorno',
+                                isValidado=true)}"></div>
+                    </div>
+
+                    <div class="p-4 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm mb-6">
+                        <div class="flex items-start gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <div>
+                                <h4 class="font-semibold">Ações automáticas executadas pelo sistema:</h4>
+                                <ul class="list-disc list-inside mt-1 text-xs text-emerald-800 space-y-1">
+                                    <li>Cálculo automático do valor total: <code>Total = Dias Decorridos &times; Valor da Diária</code> (mínimo de 1 diária).</li>
+                                    <li>O status do aluguel é atualizado para <strong>PAGO</strong>.</li>
+                                    <li>O carro <strong><span th:text="${aluguel.carroModelo}"></span> (<span th:text="${aluguel.carroPlaca}"></span>)</strong> é automaticamente liberado e volta para o status <strong>DISPONÍVEL</strong>.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 border-t border-gray-200 flex items-center gap-4">
+                        <button type="submit"
+                            class="py-3 px-6 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm focus:outline-none transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Confirmar Devolução e Pagamento
+                        </button>
+                        <a th:hx-get="@{/alugueis}" hx-target="#main" hx-push-url="true"
+                            class="cursor-pointer py-3 px-6 inline-flex items-center text-sm font-medium rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-100 transition">
+                            Cancelar
+                        </a>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </main>
+    <!-- !conteudo principal -->
+</body>
+
+</html>

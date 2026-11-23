@@ -84,3 +84,295 @@
 2026-11-08T23:24:49.952-03:00  INFO 2072 --- [trabalhodaw1] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
 2026-11-08T23:24:49.955-03:00  INFO 2072 --- [trabalhodaw1] [SpringApplicationShutdownHook] c.z.h.HikariDataSource                   : HikariPool-1 - Shutdown initiated...
 2026-11-08T23:24:49.958-03:00  INFO 2072 --- [trabalhodaw1] [SpringApplicationShutdownHook] c.z.h.HikariDataSource                   : HikariPool-1 - Shutdown completed.
+2026-11-22T23:00:47.564-03:00  INFO 12848 --- [trabalhodaw1] [restartedMain] w.t.TrabalhoDaw1Application              : Starting TrabalhoDaw1Application using Java 25.0.4.1 with PID 12848 (C:\Users\laraf\Downloads\Trabalho DAW1\TrabalhoDAW1\target\classes started by laraf in C:\Users\laraf\Downloads\Trabalho DAW1\TrabalhoDAW1)
+2026-11-22T23:00:47.567-03:00 DEBUG 12848 --- [trabalhodaw1] [restartedMain] w.t.TrabalhoDaw1Application              : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-11-22T23:00:47.568-03:00  INFO 12848 --- [trabalhodaw1] [restartedMain] w.t.TrabalhoDaw1Application              : The following 1 profile is active: "dev"
+2026-11-22T23:00:47.737-03:00  INFO 12848 --- [trabalhodaw1] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-11-22T23:00:47.737-03:00  INFO 12848 --- [trabalhodaw1] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-11-22T23:00:48.184-03:00  INFO 12848 --- [trabalhodaw1] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-22T23:00:48.231-03:00  INFO 12848 --- [trabalhodaw1] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 39 ms. Found 4 JPA repository interfaces.
+2026-11-22T23:00:48.593-03:00  INFO 12848 --- [trabalhodaw1] [restartedMain] o.s.b.t.TomcatWebServer                  : Tomcat initialized with port 8080 (http)
+2026-11-22T23:00:48.607-03:00  INFO 12848 --- [trabalhodaw1] [restartedMain] o.a.c.c.StandardService                  : Starting service [Tomcat]
+2026-11-22T23:00:48.607-03:00  INFO 12848 --- [trabalhodaw1] [restartedMain] o.a.c.c.StandardEngine                   : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-22T23:00:48.637-03:00  INFO 12848 --- [trabalhodaw1] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 898 ms
+2026-11-22T23:00:48.820-03:00  INFO 12848 --- [trabalhodaw1] [restartedMain] c.z.h.HikariDataSource                   : HikariPool-1 - Starting...
+2026-11-22T23:00:49.859-03:00  WARN 12848 --- [trabalhodaw1] [restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/hibernate/autoconfigure/HibernateJpaConfiguration.class]: Failed to initialize dependency 'flywayInitializer' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'flywayInitializer' defined in class path resource [org/springframework/boot/flyway/autoconfigure/FlywayAutoConfiguration$FlywayConfiguration.class]: Unable to obtain connection from database: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL State  : 08001
+Error Code : 0
+Message    : Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+
+2026-11-22T23:00:49.861-03:00  INFO 12848 --- [trabalhodaw1] [restartedMain] o.a.c.c.StandardService                  : Stopping service [Tomcat]
+2026-11-22T23:00:49.869-03:00  INFO 12848 --- [trabalhodaw1] [restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-11-22T23:00:49.879-03:00 ERROR 12848 --- [trabalhodaw1] [restartedMain] o.s.b.SpringApplication                  : Application run failed
+
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/hibernate/autoconfigure/HibernateJpaConfiguration.class]: Failed to initialize dependency 'flywayInitializer' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'flywayInitializer' defined in class path resource [org/springframework/boot/flyway/autoconfigure/FlywayAutoConfiguration$FlywayConfiguration.class]: Unable to obtain connection from database: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL State  : 08001
+Error Code : 0
+Message    : Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:322) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:201) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:977) ~[spring-context-7.0.9.jar:7.0.9]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:621) ~[spring-context-7.0.9.jar:7.0.9]
+	at org.springframework.boot.web.server.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:143) ~[spring-boot-web-server-4.1.1.jar:4.1.1]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:756) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:445) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:321) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1365) ~[spring-boot-4.1.1.jar:4.1.1]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354) ~[spring-boot-4.1.1.jar:4.1.1]
+	at web.trabalhodaw1.TrabalhoDaw1Application.main(TrabalhoDaw1Application.java:10) ~[classes/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[?:?]
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:52) ~[spring-boot-devtools-4.1.1.jar:4.1.1]
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'flywayInitializer' defined in class path resource [org/springframework/boot/flyway/autoconfigure/FlywayAutoConfiguration$FlywayConfiguration.class]: Unable to obtain connection from database: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL State  : 08001
+Error Code : 0
+Message    : Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1815) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:603) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:525) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:333) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:331) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:196) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:309) ~[spring-beans-7.0.9.jar:7.0.9]
+	... 13 more
+Caused by: org.flywaydb.core.internal.exception.sqlExceptions.FlywaySqlUnableToConnectToDbException: Unable to obtain connection from database: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL State  : 08001
+Error Code : 0
+Message    : Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+
+	at org.flywaydb.core.internal.jdbc.JdbcUtils.openConnection(JdbcUtils.java:78) ~[flyway-core-12.4.0.jar:?]
+	at org.flywaydb.core.internal.jdbc.JdbcConnectionFactory.<init>(JdbcConnectionFactory.java:76) ~[flyway-core-12.4.0.jar:?]
+	at org.flywaydb.core.FlywayExecutor.init(FlywayExecutor.java:275) ~[flyway-core-12.4.0.jar:?]
+	at org.flywaydb.core.FlywayExecutor.execute(FlywayExecutor.java:120) ~[flyway-core-12.4.0.jar:?]
+	at org.flywaydb.core.Flyway.migrate(Flyway.java:181) ~[flyway-core-12.4.0.jar:?]
+	at org.springframework.boot.flyway.autoconfigure.FlywayMigrationInitializer.afterPropertiesSet(FlywayMigrationInitializer.java:67) ~[spring-boot-flyway-4.1.1.jar:4.1.1]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1862) ~[spring-beans-7.0.9.jar:7.0.9]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1811) ~[spring-beans-7.0.9.jar:7.0.9]
+	... 20 more
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:427) ~[postgresql-42.7.13.jar:42.7.13]
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:52) ~[postgresql-42.7.13.jar:42.7.13]
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:295) ~[postgresql-42.7.13.jar:42.7.13]
+	at org.postgresql.Driver.makeConnection(Driver.java:437) ~[postgresql-42.7.13.jar:42.7.13]
+	at org.postgresql.Driver.connect(Driver.java:305) ~[postgresql-42.7.13.jar:42.7.13]
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:144) ~[HikariCP-7.0.2.jar:?]
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:373) ~[HikariCP-7.0.2.jar:?]
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:210) ~[HikariCP-7.0.2.jar:?]
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:488) ~[HikariCP-7.0.2.jar:?]
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:576) ~[HikariCP-7.0.2.jar:?]
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:97) ~[HikariCP-7.0.2.jar:?]
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:111) ~[HikariCP-7.0.2.jar:?]
+	at org.flywaydb.core.internal.jdbc.JdbcUtils.openConnection(JdbcUtils.java:73) ~[flyway-core-12.4.0.jar:?]
+	... 27 more
+Caused by: java.net.ConnectException: Connection refused: getsockopt
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method) ~[?:?]
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:639) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:543) ~[?:?]
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:594) ~[?:?]
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:284) ~[?:?]
+	at java.base/java.net.Socket.connect(Socket.java:659) ~[?:?]
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:270) ~[postgresql-42.7.13.jar:42.7.13]
+	at org.postgresql.core.PGStream.<init>(PGStream.java:131) ~[postgresql-42.7.13.jar:42.7.13]
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:221) ~[postgresql-42.7.13.jar:42.7.13]
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:367) ~[postgresql-42.7.13.jar:42.7.13]
+	... 39 more
+
+2026-11-22T23:40:04.153-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] w.t.TrabalhoDaw1Application              : Starting TrabalhoDaw1Application using Java 25.0.4.1 with PID 35400 (C:\Users\laraf\Downloads\Trabalho DAW1\TrabalhoDAW1\target\classes started by laraf in C:\Users\laraf\Downloads\Trabalho DAW1\TrabalhoDAW1)
+2026-11-22T23:40:04.158-03:00 DEBUG 35400 --- [trabalhodaw1] [restartedMain] w.t.TrabalhoDaw1Application              : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-11-22T23:40:04.158-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] w.t.TrabalhoDaw1Application              : The following 1 profile is active: "dev"
+2026-11-22T23:40:04.281-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-11-22T23:40:04.281-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-11-22T23:40:04.696-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-22T23:40:04.739-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 38 ms. Found 4 JPA repository interfaces.
+2026-11-22T23:40:05.061-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] o.s.b.t.TomcatWebServer                  : Tomcat initialized with port 8080 (http)
+2026-11-22T23:40:05.073-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] o.a.c.c.StandardService                  : Starting service [Tomcat]
+2026-11-22T23:40:05.073-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] o.a.c.c.StandardEngine                   : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-22T23:40:05.102-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 820 ms
+2026-11-22T23:40:05.275-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] c.z.h.HikariDataSource                   : HikariPool-1 - Starting...
+2026-11-22T23:40:05.427-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] c.z.h.p.HikariPool                       : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5b8e54ac
+2026-11-22T23:40:05.428-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] c.z.h.HikariDataSource                   : HikariPool-1 - Start completed.
+2026-11-22T23:40:05.444-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] o.f.c.FlywayExecutor                     : Database: jdbc:postgresql://localhost:5432/postgres (PostgreSQL 18.6)
+2026-11-22T23:40:05.512-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] o.f.c.i.c.DbValidate                     : Successfully validated 4 migrations (execution time 00:00.024s)
+2026-11-22T23:40:05.540-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] o.f.c.i.c.DbMigrate                      : Current version of schema "public": 02
+2026-11-22T23:40:05.555-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] o.f.c.i.c.DbMigrate                      : Migrating schema "public" to version "03 - cria tabelas usuario cliente aluguel"
+2026-11-22T23:40:05.567-03:00  WARN 35400 --- [trabalhodaw1] [restartedMain] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: relação "carro_id_seq" já existe, ignorando (SQL State: 42P07 - Error Code: 0)
+2026-11-22T23:40:05.594-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] o.f.c.i.c.DbMigrate                      : Migrating schema "public" to version "04 - insere dados iniciais cliente aluguel"
+2026-11-22T23:40:05.612-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] o.f.c.i.c.DbMigrate                      : Successfully applied 2 migrations to schema "public", now at version v04 (execution time 00:00.036s)
+2026-11-22T23:40:06.116-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-22T23:40:06.990-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-22T23:40:07.044-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] o.s.d.j.r.q.QueryEnhancerFactories       : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-22T23:40:07.280-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2026-11-22T23:40:07.552-03:00  WARN 35400 --- [trabalhodaw1] [restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2026-11-22T23:40:07.553-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-22T23:40:07.555-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] c.z.h.HikariDataSource                   : HikariPool-1 - Shutdown initiated...
+2026-11-22T23:40:07.557-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] c.z.h.HikariDataSource                   : HikariPool-1 - Shutdown completed.
+2026-11-22T23:40:07.564-03:00  INFO 35400 --- [trabalhodaw1] [restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-11-22T23:40:07.576-03:00 ERROR 35400 --- [trabalhodaw1] [restartedMain] o.s.b.d.LoggingFailureAnalysisReporter   : 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8080 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
+
+2026-11-22T23:40:37.005-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] w.t.TrabalhoDaw1Application              : Starting TrabalhoDaw1Application using Java 25.0.4.1 with PID 35520 (C:\Users\laraf\Downloads\Trabalho DAW1\TrabalhoDAW1\target\classes started by laraf in C:\Users\laraf\Downloads\Trabalho DAW1\TrabalhoDAW1)
+2026-11-22T23:40:37.010-03:00 DEBUG 35520 --- [trabalhodaw1] [restartedMain] w.t.TrabalhoDaw1Application              : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-11-22T23:40:37.011-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] w.t.TrabalhoDaw1Application              : The following 1 profile is active: "dev"
+2026-11-22T23:40:37.177-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-11-22T23:40:37.177-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-11-22T23:40:37.678-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-22T23:40:37.725-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 40 ms. Found 4 JPA repository interfaces.
+2026-11-22T23:40:38.061-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] o.s.b.t.TomcatWebServer                  : Tomcat initialized with port 8080 (http)
+2026-11-22T23:40:38.103-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 926 ms
+2026-11-22T23:40:38.278-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] c.z.h.HikariDataSource                   : HikariPool-1 - Starting...
+2026-11-22T23:40:38.368-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] c.z.h.p.HikariPool                       : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@29c463b4
+2026-11-22T23:40:38.369-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] c.z.h.HikariDataSource                   : HikariPool-1 - Start completed.
+2026-11-22T23:40:38.383-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] o.f.c.FlywayExecutor                     : Database: jdbc:postgresql://localhost:5432/postgres (PostgreSQL 18.6)
+2026-11-22T23:40:38.432-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] o.f.c.i.c.DbValidate                     : Successfully validated 4 migrations (execution time 00:00.018s)
+2026-11-22T23:40:38.458-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] o.f.c.i.c.DbMigrate                      : Current version of schema "public": 04
+2026-11-22T23:40:38.461-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] o.f.c.i.c.DbMigrate                      : Schema "public" is up to date. No migration necessary.
+2026-11-22T23:40:38.845-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-22T23:40:39.560-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-22T23:40:39.612-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] o.s.d.j.r.q.QueryEnhancerFactories       : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-22T23:40:39.838-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2026-11-22T23:40:40.096-03:00  WARN 35520 --- [trabalhodaw1] [restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2026-11-22T23:40:40.097-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-22T23:40:40.099-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] c.z.h.HikariDataSource                   : HikariPool-1 - Shutdown initiated...
+2026-11-22T23:40:40.102-03:00  INFO 35520 --- [trabalhodaw1] [restartedMain] c.z.h.HikariDataSource                   : HikariPool-1 - Shutdown completed.
+2026-11-22T23:40:43.086-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] w.t.TrabalhoDaw1Application              : Starting TrabalhoDaw1Application using Java 25.0.4.1 with PID 22396 (C:\Users\laraf\Downloads\Trabalho DAW1\TrabalhoDAW1\target\classes started by laraf in C:\Users\laraf\Downloads\Trabalho DAW1\TrabalhoDAW1)
+2026-11-22T23:40:43.090-03:00 DEBUG 22396 --- [trabalhodaw1] [restartedMain] w.t.TrabalhoDaw1Application              : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-11-22T23:40:43.091-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] w.t.TrabalhoDaw1Application              : The following 1 profile is active: "dev"
+2026-11-22T23:40:43.223-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-11-22T23:40:43.223-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-11-22T23:40:43.608-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-22T23:40:43.650-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 37 ms. Found 4 JPA repository interfaces.
+2026-11-22T23:40:43.937-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] o.s.b.t.TomcatWebServer                  : Tomcat initialized with port 8080 (http)
+2026-11-22T23:40:43.948-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] o.a.c.c.StandardService                  : Starting service [Tomcat]
+2026-11-22T23:40:43.948-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] o.a.c.c.StandardEngine                   : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-22T23:40:43.976-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 753 ms
+2026-11-22T23:40:44.149-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] c.z.h.HikariDataSource                   : HikariPool-1 - Starting...
+2026-11-22T23:40:44.240-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] c.z.h.p.HikariPool                       : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@8957585
+2026-11-22T23:40:44.241-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] c.z.h.HikariDataSource                   : HikariPool-1 - Start completed.
+2026-11-22T23:40:44.256-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] o.f.c.FlywayExecutor                     : Database: jdbc:postgresql://localhost:5432/postgres (PostgreSQL 18.6)
+2026-11-22T23:40:44.309-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] o.f.c.i.c.DbValidate                     : Successfully validated 4 migrations (execution time 00:00.020s)
+2026-11-22T23:40:44.335-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] o.f.c.i.c.DbMigrate                      : Current version of schema "public": 04
+2026-11-22T23:40:44.337-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] o.f.c.i.c.DbMigrate                      : Schema "public" is up to date. No migration necessary.
+2026-11-22T23:40:44.730-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-22T23:40:45.419-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-22T23:40:45.466-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] o.s.d.j.r.q.QueryEnhancerFactories       : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-22T23:40:45.662-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2026-11-22T23:40:45.896-03:00  WARN 22396 --- [trabalhodaw1] [restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2026-11-22T23:40:45.897-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-22T23:40:45.899-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] c.z.h.HikariDataSource                   : HikariPool-1 - Shutdown initiated...
+2026-11-22T23:40:45.901-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] c.z.h.HikariDataSource                   : HikariPool-1 - Shutdown completed.
+2026-11-22T23:40:45.909-03:00  INFO 22396 --- [trabalhodaw1] [restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-11-22T23:40:45.917-03:00 ERROR 22396 --- [trabalhodaw1] [restartedMain] o.s.b.d.LoggingFailureAnalysisReporter   : 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8080 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
+
+2026-11-22T23:46:55.970-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] w.t.TrabalhoDaw1Application              : Starting TrabalhoDaw1Application using Java 25.0.4.1 with PID 20588 (C:\Users\laraf\Downloads\Trabalho DAW1\TrabalhoDAW1\target\classes started by laraf in C:\Users\laraf\Downloads\Trabalho DAW1\TrabalhoDAW1)
+2026-11-22T23:46:55.973-03:00 DEBUG 20588 --- [trabalhodaw1] [restartedMain] w.t.TrabalhoDaw1Application              : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-11-22T23:46:55.973-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] w.t.TrabalhoDaw1Application              : The following 1 profile is active: "dev"
+2026-11-22T23:46:56.094-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-11-22T23:46:56.094-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-11-22T23:46:56.463-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-22T23:46:56.502-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 32 ms. Found 4 JPA repository interfaces.
+2026-11-22T23:46:56.774-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] o.s.b.t.TomcatWebServer                  : Tomcat initialized with port 8080 (http)
+2026-11-22T23:46:56.784-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] o.a.c.c.StandardService                  : Starting service [Tomcat]
+2026-11-22T23:46:56.784-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] o.a.c.c.StandardEngine                   : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-22T23:46:56.809-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 715 ms
+2026-11-22T23:46:56.960-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] c.z.h.HikariDataSource                   : HikariPool-1 - Starting...
+2026-11-22T23:46:57.045-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] c.z.h.p.HikariPool                       : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1488f191
+2026-11-22T23:46:57.045-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] c.z.h.HikariDataSource                   : HikariPool-1 - Start completed.
+2026-11-22T23:46:57.057-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] o.f.c.FlywayExecutor                     : Database: jdbc:postgresql://localhost:5432/postgres (PostgreSQL 18.6)
+2026-11-22T23:46:57.104-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] o.f.c.i.c.DbValidate                     : Successfully validated 4 migrations (execution time 00:00.017s)
+2026-11-22T23:46:57.128-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] o.f.c.i.c.DbMigrate                      : Current version of schema "public": 04
+2026-11-22T23:46:57.129-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] o.f.c.i.c.DbMigrate                      : Schema "public" is up to date. No migration necessary.
+2026-11-22T23:46:57.460-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-22T23:46:58.150-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-22T23:46:58.205-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] o.s.d.j.r.q.QueryEnhancerFactories       : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-22T23:46:58.426-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2026-11-22T23:46:58.682-03:00  WARN 20588 --- [trabalhodaw1] [restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2026-11-22T23:46:58.684-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-22T23:46:58.686-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] c.z.h.HikariDataSource                   : HikariPool-1 - Shutdown initiated...
+2026-11-22T23:46:58.692-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] c.z.h.HikariDataSource                   : HikariPool-1 - Shutdown completed.
+2026-11-22T23:46:58.702-03:00  INFO 20588 --- [trabalhodaw1] [restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-11-22T23:46:58.718-03:00 ERROR 20588 --- [trabalhodaw1] [restartedMain] o.s.b.d.LoggingFailureAnalysisReporter   : 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8080 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
+
+2026-11-22T23:49:30.451-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] w.t.TrabalhoDaw1Application              : Starting TrabalhoDaw1Application using Java 25.0.4.1 with PID 34968 (C:\Users\laraf\Downloads\Trabalho DAW1\TrabalhoDAW1\target\classes started by laraf in C:\Users\laraf\Downloads\Trabalho DAW1\TrabalhoDAW1)
+2026-11-22T23:49:30.454-03:00 DEBUG 34968 --- [trabalhodaw1] [restartedMain] w.t.TrabalhoDaw1Application              : Running with Spring Boot v4.1.1, Spring v7.0.9
+2026-11-22T23:49:30.454-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] w.t.TrabalhoDaw1Application              : The following 1 profile is active: "dev"
+2026-11-22T23:49:30.578-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-11-22T23:49:30.578-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-11-22T23:49:30.948-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-22T23:49:30.987-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 33 ms. Found 4 JPA repository interfaces.
+2026-11-22T23:49:31.267-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] o.s.b.t.TomcatWebServer                  : Tomcat initialized with port 8080 (http)
+2026-11-22T23:49:31.277-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] o.a.c.c.StandardService                  : Starting service [Tomcat]
+2026-11-22T23:49:31.277-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] o.a.c.c.StandardEngine                   : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-22T23:49:31.305-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 727 ms
+2026-11-22T23:49:31.451-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] c.z.h.HikariDataSource                   : HikariPool-1 - Starting...
+2026-11-22T23:49:31.533-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] c.z.h.p.HikariPool                       : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4806a66b
+2026-11-22T23:49:31.534-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] c.z.h.HikariDataSource                   : HikariPool-1 - Start completed.
+2026-11-22T23:49:31.547-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] o.f.c.FlywayExecutor                     : Database: jdbc:postgresql://localhost:5432/postgres (PostgreSQL 18.6)
+2026-11-22T23:49:31.596-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] o.f.c.i.c.DbValidate                     : Successfully validated 4 migrations (execution time 00:00.018s)
+2026-11-22T23:49:31.620-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] o.f.c.i.c.DbMigrate                      : Current version of schema "public": 04
+2026-11-22T23:49:31.622-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] o.f.c.i.c.DbMigrate                      : Schema "public" is up to date. No migration necessary.
+2026-11-22T23:49:31.966-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-22T23:49:32.610-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-22T23:49:32.656-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] o.s.d.j.r.q.QueryEnhancerFactories       : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-22T23:49:32.860-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] o.s.b.w.a.WelcomePageHandlerMapping      : Adding welcome page template: index
+2026-11-22T23:49:33.102-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] o.s.b.t.TomcatWebServer                  : Tomcat started on port 8080 (http) with context path '/'
+2026-11-22T23:49:33.108-03:00  INFO 34968 --- [trabalhodaw1] [restartedMain] w.t.TrabalhoDaw1Application              : Started TrabalhoDaw1Application in 2.981 seconds (process running for 3.478)
+2026-11-22T23:49:47.075-03:00  INFO 34968 --- [trabalhodaw1] [http-nio-8080-exec-1] o.a.c.c.C.[.[.[/]                        : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-22T23:49:47.075-03:00  INFO 34968 --- [trabalhodaw1] [http-nio-8080-exec-1] o.s.w.s.DispatcherServlet                : Initializing Servlet 'dispatcherServlet'
+2026-11-22T23:49:47.076-03:00  INFO 34968 --- [trabalhodaw1] [http-nio-8080-exec-1] o.s.w.s.DispatcherServlet                : Completed initialization in 1 ms
+2026-11-22T23:50:12.893-03:00  INFO 34968 --- [trabalhodaw1] [http-nio-8080-exec-3] w.t.c.ClienteController                  : Clientes pesquisados: [ClienteResponse[id=1, nome=Ana Carolina Silva, cnh=12345678901, dataNascimento=1995-04-12, telefone=(34) 99123-4567, nomeUsuario=ana.silva], ClienteResponse[id=2, nome=Carlos Eduardo Santos, cnh=98765432100, dataNascimento=1988-10-25, telefone=(34) 98877-6655, nomeUsuario=carlos.santos], ClienteResponse[id=3, nome=Mariana Gomes Oliveira, cnh=55443322119, dataNascimento=2001-07-08, telefone=(34) 99765-4321, nomeUsuario=mariana.oliveira]]
+2026-11-22T23:50:16.377-03:00  INFO 34968 --- [trabalhodaw1] [http-nio-8080-exec-9] w.t.c.AluguelController                  : Aluguéis pesquisados: [AluguelResponse[id=2, clienteId=2, clienteNome=Carlos Eduardo Santos, clienteCnh=98765432100, carroId=1, carroPlaca=ABC1D23, carroModelo=Mobi Like 1.0, carroMarca=Fiat, valorDiaria=95.00, dataAluguel=2026-11-12, dataRetorno=2026-11-16, valorTotal=380.00, diasAlugados=4, pago=true, status=ATIVO], AluguelResponse[id=1, clienteId=1, clienteNome=Ana Carolina Silva, clienteCnh=12345678901, carroId=8, carroPlaca=DFG7H90, carroModelo=Duster Iconic 1.3 Turbo, carroMarca=Renault, valorDiaria=190.00, dataAluguel=2026-11-19, dataRetorno=null, valorTotal=570.00, diasAlugados=3, pago=false, status=ATIVO]]
+2026-11-22T23:51:11.430-03:00  INFO 34968 --- [trabalhodaw1] [SpringApplicationShutdownHook] o.s.b.t.GracefulShutdown                 : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-22T23:51:11.434-03:00  INFO 34968 --- [trabalhodaw1] [tomcat-shutdown] o.s.b.t.GracefulShutdown                 : Graceful shutdown complete
+2026-11-22T23:51:11.437-03:00  INFO 34968 --- [trabalhodaw1] [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-22T23:51:11.439-03:00  INFO 34968 --- [trabalhodaw1] [SpringApplicationShutdownHook] c.z.h.HikariDataSource                   : HikariPool-1 - Shutdown initiated...
+2026-11-22T23:51:11.441-03:00  INFO 34968 --- [trabalhodaw1] [SpringApplicationShutdownHook] c.z.h.HikariDataSource                   : HikariPool-1 - Shutdown completed.

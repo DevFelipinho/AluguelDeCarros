@@ -1,5 +1,7 @@
 package web.trabalhodaw1.service;
 
+import java.util.List;
+
 import org.springframework.data.domain.Example;
 import org.springframework.data.domain.ExampleMatcher;
 import org.springframework.data.domain.Page;
@@ -42,6 +44,18 @@ public class CarroService {
 
         return carroRepository.findAll(Example.of(carroFiltro, matcher), pageable)
                 .map(this::toResponse);
+    }
+
+    public List<CarroResponse> listarDisponiveis() {
+        return carroRepository.findAllByStatusAndDisponivelTrueOrderByModeloAsc(Status.ATIVO)
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    public Carro buscarEntidadePorId(Long id) {
+        return carroRepository.findByIdAndStatus(id, Status.ATIVO)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Carro não encontrado"));
     }
 
     @Transactional
@@ -96,7 +110,7 @@ public class CarroService {
         );
     }
 
-    private CarroResponse toResponse(Carro carro) {
+    public CarroResponse toResponse(Carro carro) {
         return new CarroResponse(
                 carro.getId(),
                 carro.getPlaca(),

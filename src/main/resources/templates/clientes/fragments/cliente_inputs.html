@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<th:block th:fragment="campos(isCriacao)">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="md:col-span-2">
+            <div th:replace="~{components/forms :: inputTexto(
+                    textoLabel='Nome Completo', 
+                    nomeAtributo='nome',
+                    isValidado=true)}"></div>
+        </div>
+
+        <div>
+            <div th:replace="~{components/forms :: inputTexto(
+                    textoLabel='CNH (11 dígitos numéricos)', 
+                    nomeAtributo='cnh',
+                    isValidado=true)}"></div>
+        </div>
+
+        <div>
+            <div th:replace="~{components/forms :: inputTexto(
+                    textoLabel='Telefone de Contato', 
+                    nomeAtributo='telefone',
+                    isValidado=true)}"></div>
+        </div>
+
+        <div>
+            <div th:replace="~{components/forms :: inputData(
+                    textoLabel='Data de Nascimento', 
+                    nomeAtributo='dataNascimento',
+                    isValidado=true)}"></div>
+        </div>
+
+        <!-- Seção de Acesso do Usuário (apenas no cadastro) -->
+        <th:block th:if="${isCriacao}">
+            <div class="md:col-span-2 mt-4 pt-4 border-t border-gray-100">
+                <h3 class="text-sm font-semibold text-gray-700 uppercase tracking-wider mb-2">Credenciais de Acesso ao Sistema</h3>
+                <p class="text-xs text-gray-500 mb-4">Caso não preenchidos, o sistema criará usuário padrão usando a CNH.</p>
+            </div>
+
+            <div>
+                <div th:replace="~{components/forms :: inputTexto(
+                        textoLabel='Nome de Usuário (Login)', 
+                        nomeAtributo='nomeUsuario',
+                        isValidado=true)}"></div>
+            </div>
+
+            <div>
+                <div th:replace="~{components/forms :: inputSenha(
+                        textoLabel='Senha de Acesso', 
+                        nomeAtributo='senha',
+                        isValidado=true)}"></div>
+            </div>
+        </th:block>
+    </div>
+
+</th:block>
+
+</html>
