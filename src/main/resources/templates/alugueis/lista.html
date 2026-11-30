@@ -21,11 +21,11 @@
         <div class="flex items-center justify-between mb-6">
             <div>
                 <h1 class="text-2xl md:text-3xl font-bold text-gray-800">Aluguéis de Veículos</h1>
-                <p class="text-sm text-gray-500">Controle de locações ativas, devoluções e histórico de pagamentos (Etapa 5)</p>
+                <p class="text-sm text-gray-500">Controle de locações ativas, devoluções e histórico de pagamentos</p>
             </div>
             <a th:hx-get="@{/alugueis/novo}" hx-target="#main" hx-push-url="true"
                class="cursor-pointer py-2.5 px-4 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700 shadow-sm focus:outline-none transition">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" style="min-width: 1rem; width: 1rem; height: 1rem;" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                 </svg>
                 Nova Locação (Alugar)
@@ -70,7 +70,7 @@
                 <div class="mt-4 flex gap-3">
                     <button type="submit"
                         class="py-2.5 px-5 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg bg-blue-100 text-blue-800 hover:bg-blue-200 focus:outline-none transition">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" style="min-width: 1rem; width: 1rem; height: 1rem;" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
                         Pesquisar
@@ -142,16 +142,16 @@
                                         <!-- Botão de Devolver caso o aluguel ainda esteja em aberto -->
                                         <a th:if="${!aluguel.pago}"
                                            th:hx-get="@{/alugueis/{id}/devolucao(id=${aluguel.id})}"
-                                           class="cursor-pointer inline-flex items-center px-3 py-1 rounded bg-emerald-600 text-white hover:bg-emerald-700 text-xs font-semibold shadow-sm transition">
+                                           class="cursor-pointer text-blue-600 hover:text-blue-800 font-medium hover:underline">
                                             Devolver
                                         </a>
                                         <span th:if="${aluguel.pago}" class="text-xs text-gray-400 italic">Concluído</span>
                                     </td>
                                     <td class="px-4 py-4 whitespace-nowrap text-end text-sm font-medium">
                                         <button type="button" th:hx-delete="@{/alugueis/{id}(id=${aluguel.id})}"
-                                                hx-confirm="Tem certeza de que deseja cancelar este aluguel?"
+                                                hx-confirm="Tem certeza de que deseja remover este aluguel?"
                                                 hx-push-url="true"
-                                                class="text-red-600 hover:text-red-800 font-medium hover:underline cursor-pointer bg-transparent border-0 p-0 inline">Cancelar</button>
+                                                class="text-red-600 hover:text-red-800 font-medium hover:underline cursor-pointer bg-transparent border-0 p-0 inline">Remover</button>
                                     </td>
                                 </tr>
                             </tbody>

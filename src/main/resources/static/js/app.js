@@ -58,8 +58,8 @@ class AppAluguelCarros {
     static init() {
         console.log("[DEBUG] init chamado");
         this.lerCsrfDoHTML();
-        // this.atualizarComponentes(); // Removido pois o htmx.onLoad chamará para o document inicial
         this.registrarListenersGlobais();
+        this.atualizarComponentes();
     }
 
     static atualizarComponentes(container = document) {
@@ -154,6 +154,13 @@ class AppAluguelCarros {
         document.body.addEventListener("exibirAlerta", (evt) => {
             this.mostrarNotificacaoViaHeader(evt.detail);
         });
+
+        if (!document.body.dataset.confirmListenerRegistered) {
+            document.body.dataset.confirmListenerRegistered = "true";
+            document.body.addEventListener("htmx:confirm", (e) => {
+                this._dispararSweetAlert(e);
+            });
+        }
 
         if (!document.body.dataset.clickOutsideRegistered) {
             document.addEventListener("click", (event) => {
@@ -512,23 +519,19 @@ class AppAluguelCarros {
     }
 
     static prepararConfirmacoes(container = document) {
-        let elementos = container.querySelectorAll(this.CONFIG.seletores.confirm);
-        if (container.matches && container.matches(this.CONFIG.seletores.confirm)) {
-            elementos = [container];
-        }
-        console.log(`[DEBUG] prepararConfirmacoes encontrou ${elementos.length} elementos.`);
-
-        elementos.forEach((elemento) => {
-            elemento.addEventListener("htmx:confirm", (e) => this._dispararSweetAlert(e));
-            elemento.setAttribute("data-confirm-ready", "true");
-        });
+        // Não precisamos mais vincular listeners individuais nem setar data-confirm-ready,
+        // pois o evento htmx:confirm agora é interceptado globalmente no body via event delegation.
     }
 
     static _dispararSweetAlert(e) {
         e.preventDefault();
+        const textoPergunta = (e.detail && e.detail.question) ||
+                              (e.detail && e.detail.ctx && e.detail.ctx.confirm) ||
+                              (e.target && e.target.getAttribute("hx-confirm")) ||
+                              "Deseja realmente prosseguir com esta ação?";
         Swal.fire({
             title: AppAluguelCarros.CONFIG.texto.tituloConfirm,
-            text: e.detail.question,
+            text: textoPergunta,
             icon: "warning",
             showCancelButton: true,
             cancelButtonText: AppAluguelCarros.CONFIG.texto.cancelar,
@@ -536,7 +539,13 @@ class AppAluguelCarros {
             confirmButtonColor: "#3085d6",
         }).then((result) => {
             if (result.isConfirmed) {
-                e.detail.issueRequest(true);
+                if (e.detail && typeof e.detail.issueRequest === "function") {
+                    e.detail.issueRequest(true);
+                }
+            } else {
+                if (e.detail && typeof e.detail.dropRequest === "function") {
+                    e.detail.dropRequest();
+                }
             }
         });
     }
