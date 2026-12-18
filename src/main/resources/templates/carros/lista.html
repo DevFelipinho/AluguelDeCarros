@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.thymeleaf.org"
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
     layout:decorate="~{layout/layoutpadrao}">
 
 <head>
@@ -23,7 +23,7 @@
                 <h1 class="text-2xl md:text-3xl font-bold text-gray-800">Frota de Carros</h1>
                 <p class="text-sm text-gray-500">Gerenciamento e pesquisa dos veículos cadastrados</p>
             </div>
-            <a th:hx-get="@{/carros/novo}" hx-target="#main" hx-push-url="true"
+            <a sec:authorize="hasRole('ADMIN')" th:hx-get="@{/carros/novo}" hx-target="#main" hx-push-url="true"
                class="cursor-pointer py-2.5 px-4 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700 shadow-sm focus:outline-none transition">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" style="min-width: 1rem; width: 1rem; height: 1rem;" class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
@@ -133,7 +133,7 @@
                                         </span>
                                     </td>
                                     <td class="px-3 py-4 whitespace-nowrap text-center text-sm font-medium">
-                                        <a th:if="${carro.disponivel}"
+                                        <a sec:authorize="!isAuthenticated() or hasRole('CLIENTE')" th:if="${carro.disponivel}"
                                            th:hx-get="@{/alugueis/novo(carroId=${carro.id})}"
                                            class="cursor-pointer text-teal-800 hover:text-blue-800 font-medium hover:underline">
                                             Alugar
@@ -141,11 +141,11 @@
                                         <span th:unless="${carro.disponivel}" class="text-xs text-gray-400 italic">Em uso</span>
                                     </td>
                                     <td class="px-3 py-4 whitespace-nowrap text-end text-sm font-medium">
-                                        <a th:hx-get="@{/carros/{id}/editar(id=${carro.id})}"
+                                        <a sec:authorize="hasRole('ADMIN')" th:hx-get="@{/carros/{id}/editar(id=${carro.id})}"
                                            class="cursor-pointer text-blue-600 hover:text-blue-800 font-medium hover:underline">Alterar</a>
                                     </td>
                                     <td class="px-3 py-4 whitespace-nowrap text-end text-sm font-medium">
-                                        <button type="button" th:hx-delete="@{/carros/{id}(id=${carro.id})}"
+                                        <button sec:authorize="hasRole('ADMIN')" type="button" th:hx-delete="@{/carros/{id}(id=${carro.id})}"
                                                 hx-confirm="Tem certeza de que deseja remover este carro?"
                                                 hx-push-url="true"
                                                 class="text-red-600 hover:text-red-800 font-medium hover:underline cursor-pointer bg-transparent border-0 p-0 inline">Remover</button>

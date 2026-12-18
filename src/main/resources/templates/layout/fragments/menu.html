@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
-<div data-th-fragment="menu" class="space-y-4" th:fragment="menu" id="menu">
+<div data-th-fragment="menu" class="space-y-4" th:fragment="menu" id="menu"
+  hx-get="/layout/menu-atualizado" hx-trigger="atualizarAuth from:body" hx-target="this">
 
   <!-- 1o Item Menu: Carros -->
   <div x-data="{ open: true }">
@@ -10,19 +11,19 @@
     <!-- Opcoes do 1o Item Menu -->
     <div x-show="open" class="space-y-4 ps-10">
       <!-- 1a Opcao -->
-      <div th:replace="~{components/menu-item-option :: menu-item-option('Cadastrar', @{/carros/novo}, ~{::#cadastrar-icon})}"></div>
+      <th:block sec:authorize="hasRole('ADMIN')"><div th:replace="~{components/menu-item-option :: menu-item-option('Cadastrar', @{/carros/novo}, ~{::#cadastrar-icon})}"></div></th:block>
       <!-- 2a Opcao -->
       <div th:replace="~{components/menu-item-option :: menu-item-option('Pesquisar', @{/carros}, ~{::#pesquisar-icon})}"></div>
     </div>
   </div>
 
   <!-- 2o Item Menu: Clientes -->
-  <div x-data="{ open: false }">
+  <div x-data="{ open: false }" sec:authorize="!isAuthenticated() or hasRole('ADMIN')">
     <button th:replace="~{components/menu-item-button :: menu-item-button('Clientes', ~{::#cliente-icon})}"></button>
 
     <div x-show="open" class="space-y-4 ps-10">
       <div th:replace="~{components/menu-item-option :: menu-item-option('Cadastrar', @{/clientes/novo}, ~{::#cadastrar-icon})}"></div>
-      <div th:replace="~{components/menu-item-option :: menu-item-option('Pesquisar', @{/clientes}, ~{::#pesquisar-icon})}"></div>
+      <th:block sec:authorize="hasRole('ADMIN')"><div th:replace="~{components/menu-item-option :: menu-item-option('Pesquisar', @{/clientes}, ~{::#pesquisar-icon})}"></div></th:block>
     </div>
   </div>
 
@@ -31,13 +32,23 @@
     <button th:replace="~{components/menu-item-button :: menu-item-button('Aluguéis', ~{::#aluguel-icon})}"></button>
 
     <div x-show="open" class="space-y-4 ps-10">
-      <div th:replace="~{components/menu-item-option :: menu-item-option('Novo Aluguel', @{/alugueis/novo}, ~{::#cadastrar-icon})}"></div>
-      <div th:replace="~{components/menu-item-option :: menu-item-option('Pesquisar', @{/alugueis}, ~{::#pesquisar-icon})}"></div>
+      <th:block sec:authorize="!isAuthenticated() or hasRole('CLIENTE')"><div th:replace="~{components/menu-item-option :: menu-item-option('Novo Aluguel', @{/alugueis/novo}, ~{::#cadastrar-icon})}"></div></th:block>
+      <th:block sec:authorize="hasRole('FUNCIONARIO')"><div th:replace="~{components/menu-item-option :: menu-item-option('Pesquisar', @{/alugueis}, ~{::#pesquisar-icon})}"></div></th:block>
+    </div>
+  </div>
+
+  <div x-data="{ open: false }" sec:authorize="hasRole('ADMIN')">
+    <button th:replace="~{components/menu-item-button :: menu-item-button('Relatórios', ~{::#relatorios-icon})}"></button>
+    <div x-show="open" class="space-y-4 ps-10">
+      <span class="text-gray-400">Nenhum relatório disponível.</span>
     </div>
   </div>
 
   <!-- SVGs auxiliares -->
   <div class="hidden">
+    <svg id="relatorios-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-file-bar-graph-fill" viewBox="0 0 16 16">
+      <path d="M12 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2m-2 11.5v-6a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5m-2.5.5a.5.5 0 0 1-.5-.5v-4a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-.5.5zm-3 0a.5.5 0 0 1-.5-.5v-2a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-.5.5z" />
+    </svg>
     <!-- Icone Carro -->
     <svg id="carro-icon" class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />

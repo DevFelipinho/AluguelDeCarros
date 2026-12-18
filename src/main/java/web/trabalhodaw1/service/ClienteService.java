@@ -7,9 +7,9 @@ import org.springframework.data.domain.ExampleMatcher;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.StringUtils;
 import org.springframework.web.server.ResponseStatusException;
 
 import web.trabalhodaw1.common.enums.PapelUsuario;
@@ -28,10 +28,13 @@ public class ClienteService {
 
     private final ClienteRepository clienteRepository;
     private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public ClienteService(ClienteRepository clienteRepository, UsuarioRepository usuarioRepository) {
+    public ClienteService(ClienteRepository clienteRepository, UsuarioRepository usuarioRepository,
+                          PasswordEncoder passwordEncoder) {
         this.clienteRepository = clienteRepository;
         this.usuarioRepository = usuarioRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Transactional(readOnly = true)
@@ -71,6 +74,14 @@ public class ClienteService {
     }
 
     @Transactional(readOnly = true)
+    public ClienteResponse buscarPorNomeUsuario(String nomeUsuario) {
+        Usuario usuario = usuarioRepository.findByNomeUsuario(nomeUsuario)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Usuário não encontrado"));
+        Cliente cliente = buscarEntidadePorId(usuario.getId());
+        return toResponse(cliente);
+    }
+
+    @Transactional(readOnly = true)
     public ClienteUpdateRequest buscarParaEdicao(Long id) {
         Cliente cliente = buscarEntidadePorId(id);
         return new ClienteUpdateRequest(
@@ -87,16 +98,14 @@ public class ClienteService {
             throw new IllegalArgumentException("Já existe um cliente cadastrado com a CNH informada.");
         }
 
-        String username = StringUtils.hasText(form.nomeUsuario()) ? form.nomeUsuario().trim() : "user_" + form.cnh();
+        String username = form.nomeUsuario().trim();
         if (usuarioRepository.existsByNomeUsuario(username)) {
             throw new IllegalArgumentException("O nome de usuário já está em uso.");
         }
 
-        String senha = StringUtils.hasText(form.senha()) ? form.senha() : "123456";
-
         Usuario usuario = new Usuario();
         usuario.setNomeUsuario(username);
-        usuario.setSenha(senha);
+        usuario.setSenha(passwordEncoder.encode(form.senha()));
         usuario.setPapel(PapelUsuario.CLIENTE);
         usuario = usuarioRepository.save(usuario);
 

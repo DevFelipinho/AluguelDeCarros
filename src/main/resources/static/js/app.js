@@ -90,15 +90,14 @@ class AppAluguelCarros {
                 this.atualizarComponentes(elt);
             });
 
-            htmx.on("htmx:after:swap", (evt) => {
-                console.log("[DEBUG] htmx:after:swap disparado.");
-                // Lógica de Captura do CSRF (vinda da resposta)
-                if (evt.detail.xhr) {
+            htmx.on("htmx:after:request", (evt) => {
+                const headers = evt.detail?.ctx?.response?.headers;
+                if (headers) {
                     let header = "X-CSRF-TOKEN";
-                    let token = evt.detail.xhr.getResponseHeader(header);
+                    let token = headers.get(header);
                     if (token == null) {
                         header = "X-XSRF-TOKEN";
-                        token = evt.detail.xhr.getResponseHeader(header);
+                        token = headers.get(header);
                     }
                     if (token) {
                         this.csrfData.header = header;
@@ -127,7 +126,7 @@ class AppAluguelCarros {
             const verb = (request ? request.method : evt.detail.verb || "").toLowerCase();
 
             if (headers) {
-                headers["accept"] = "text/html-partial";
+                headers["accept"] = "text/html";
                 if (verb !== "get") {
                     if (this.csrfData.header != null && this.csrfData.token != null) {
                         headers[this.csrfData.header] = this.csrfData.token;

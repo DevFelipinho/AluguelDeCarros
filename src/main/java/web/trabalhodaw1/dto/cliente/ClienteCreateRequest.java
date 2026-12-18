@@ -20,8 +20,10 @@ public record ClienteCreateRequest(
 
     String telefone,
 
+    @NotBlank(message = "O nome de usuário é obrigatório")
     String nomeUsuario,
 
+    @NotBlank(message = "A senha é obrigatória")
     String senha
 ) {
     public ClienteCreateRequest {

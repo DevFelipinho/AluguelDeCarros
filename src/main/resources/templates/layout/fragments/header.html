@@ -1,4 +1,5 @@
-<div th:fragment="header" xmlns:th="http://www.thymeleaf.org">
+<div th:fragment="header" xmlns:th="http://www.thymeleaf.org"
+  xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
   <!-- Header -->
   <header class="flex items-center justify-between bg-gray-800 p-4">
     <!-- Botao Hamburger -->
@@ -23,11 +24,18 @@
     </a>
 
     <!-- Usuário e login/logout -->
-    <div class="hidden items-center md:flex" th:fragment="usuariologinlogout" id="usuariologinlogout">
-      <div class="text-sm text-gray-300 md:text-base">
-        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-900 text-blue-200">
-          Sistema Ativo
-        </span>
+    <div class="flex items-center" th:fragment="usuariologinlogout" id="usuariologinlogout"
+      hx-get="/layout/header-atualizado" hx-trigger="atualizarAuth from:body" hx-target="this">
+      <div sec:authorize="!isAuthenticated()">
+        <a th:hx-get="@{/login}" hx-target="#main" hx-swap="outerHTML" hx-push-url="true"
+          class="cursor-pointer ml-5 rounded-lg border-2 border-gray-600 bg-gray-600 px-8 py-2 text-white shadow-md hover:bg-white hover:text-gray-600">Login</a>
+      </div>
+      <div sec:authorize="isAuthenticated()">
+        <div class="text-sm text-gray-300 md:text-xl"><span sec:authentication="principal.username"></span></div>
+      </div>
+      <div sec:authorize="isAuthenticated()">
+        <a th:hx-post="@{/logout}" hx-target="#main" hx-swap="outerHTML" hx-push-url="true"
+          class="cursor-pointer ml-5 rounded-lg border-2 border-gray-600 bg-gray-600 px-8 py-2 text-white shadow-md hover:bg-white hover:text-gray-600">Logout</a>
       </div>
     </div>
   </header>

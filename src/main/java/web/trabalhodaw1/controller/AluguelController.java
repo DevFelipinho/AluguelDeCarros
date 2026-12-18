@@ -8,6 +8,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.data.web.SortDefault;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -72,18 +73,17 @@ public class AluguelController {
     public String abrirCadastro(@RequestParam(name = "carroId", required = false) Long carroId,
                                 AluguelCreateRequest form,
                                 HtmxRequest htmxRequest,
-                                Model model) {
-        carregarDadosFormulario(model);
+                                Model model,
+                                Authentication authentication) {
+        ClienteResponse cliente = clienteService.buscarPorNomeUsuario(authentication.getName());
+        carregarDadosFormulario(model, cliente);
 
-        AluguelCreateRequest createRequest = form;
-        if (createRequest == null || (createRequest.carroId() == null && carroId != null)) {
-            createRequest = new AluguelCreateRequest(
-                    form != null ? form.clienteId() : null,
-                    carroId,
-                    form != null && form.dataAluguel() != null ? form.dataAluguel() : LocalDate.now(),
-                    form != null ? form.valorDiaria() : null
-            );
-        }
+        AluguelCreateRequest createRequest = new AluguelCreateRequest(
+                cliente.id(),
+                form != null && form.carroId() != null ? form.carroId() : carroId,
+                form != null && form.dataAluguel() != null ? form.dataAluguel() : LocalDate.now(),
+                form != null ? form.valorDiaria() : null
+        );
         model.addAttribute("aluguelCreateRequest", createRequest);
         return htmxRequest.isHtmxRequest() ? "alugueis/create :: formulario" : "alugueis/create";
     }
@@ -93,21 +93,25 @@ public class AluguelController {
                             BindingResult resultado,
                             RedirectAttributes redirect,
                             HtmxRequest htmxRequest,
-                            Model model) {
+                            Model model,
+                            Authentication authentication) {
+        ClienteResponse cliente = clienteService.buscarPorNomeUsuario(authentication.getName());
         if (resultado.hasErrors()) {
             log.info("Aluguel inválido: {}", resultado.getAllErrors());
-            carregarDadosFormulario(model);
+            carregarDadosFormulario(model, cliente);
             model.addAttribute("aluguelCreateRequest", form);
             return htmxRequest.isHtmxRequest() ? "alugueis/create :: formulario" : "alugueis/create";
         }
 
         try {
-            aluguelService.registrarAluguel(form);
+            AluguelCreateRequest aluguel = new AluguelCreateRequest(
+                    cliente.id(), form.carroId(), form.dataAluguel(), form.valorDiaria());
+            aluguelService.registrarAluguel(aluguel);
             redirect.addFlashAttribute("mensagem", "Aluguel registrado com sucesso! O veículo agora está ALUGADO.");
-            return htmxRequest.isHtmxRequest() ? "redirect:htmx:location:/alugueis" : "redirect:/alugueis";
+            return htmxRequest.isHtmxRequest() ? "redirect:htmx:location:/carros" : "redirect:/carros";
         } catch (IllegalStateException | IllegalArgumentException e) {
             resultado.addError(new FieldError("aluguelCreateRequest", "carroId", e.getMessage()));
-            carregarDadosFormulario(model);
+            carregarDadosFormulario(model, cliente);
             model.addAttribute("aluguelCreateRequest", form);
             return htmxRequest.isHtmxRequest() ? "alugueis/create :: formulario" : "alugueis/create";
         }
@@ -164,10 +168,9 @@ public class AluguelController {
         return htmxRequest.isHtmxRequest() ? "redirect:htmx:location:/alugueis" : "redirect:/alugueis";
     }
 
-    private void carregarDadosFormulario(Model model) {
-        List<ClienteResponse> clientes = clienteService.listarTodosAtivos();
+    private void carregarDadosFormulario(Model model, ClienteResponse cliente) {
         List<CarroResponse> carrosDisponiveis = carroService.listarDisponiveis();
-        model.addAttribute("clientes", clientes);
+        model.addAttribute("cliente", cliente);
         model.addAttribute("carrosDisponiveis", carrosDisponiveis);
     }
 }

@@ -74,7 +74,7 @@ public class ClienteController {
         try {
             clienteService.salvar(form);
             redirect.addFlashAttribute("mensagem", "Cliente cadastrado com sucesso!");
-            return htmxRequest.isHtmxRequest() ? "redirect:htmx:location:/clientes" : "redirect:/clientes";
+            return htmxRequest.isHtmxRequest() ? "redirect:htmx:location:/login" : "redirect:/login";
         } catch (IllegalArgumentException e) {
             resultado.addError(new FieldError("clienteCreateRequest", "cnh", e.getMessage()));
             model.addAttribute("clienteCreateRequest", form);

@@ -74,17 +74,13 @@ public class AluguelService {
             throw new IllegalStateException("O veículo selecionado (" + carro.getModelo() + " - " + carro.getPlaca() + ") já está alugado no momento.");
         }
 
-        BigDecimal valorDiaria = (form.valorDiaria() != null && form.valorDiaria().compareTo(BigDecimal.ZERO) > 0)
-                ? form.valorDiaria()
-                : carro.getValorDiaria();
-
         LocalDate dataAluguel = (form.dataAluguel() != null) ? form.dataAluguel() : LocalDate.now();
 
         // 1. Cria a entidade Aluguel
         Aluguel aluguel = new Aluguel();
         aluguel.setCliente(cliente);
         aluguel.setCarro(carro);
-        aluguel.setValorDiaria(valorDiaria);
+        aluguel.setValorDiaria(carro.getValorDiaria());
         aluguel.setDataAluguel(dataAluguel);
         aluguel.setDataRetorno(null);
         aluguel.setValorTotal(null);
