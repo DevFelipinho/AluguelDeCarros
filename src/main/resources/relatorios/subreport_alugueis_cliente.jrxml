@@ -1,0 +1,80 @@
+<!-- Created with Jaspersoft Studio compatible schema 7.0.6 -->
+<jasperReport name="subreport_alugueis_cliente" language="java" pageWidth="555" pageHeight="842" whenNoDataType="NoDataSection" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="a1b2c3d4-1111-4000-8000-000000000001">
+	<parameter name="CLIENTE_ID" class="java.lang.Long"/>
+	<query language="sql"><![CDATA[SELECT a.id,
+       ca.marca || ' ' || ca.modelo || ' (' || ca.placa || ')' AS veiculo,
+       a.data_aluguel,
+       a.data_retorno,
+       a.valor_diaria,
+       a.valor_total,
+       a.pago
+FROM public.aluguel a
+JOIN public.carro ca ON ca.id = a.carro_id
+WHERE a.cliente_id = $P{CLIENTE_ID}
+  AND a.status = 'ATIVO'
+ORDER BY a.data_aluguel DESC]]></query>
+	<field name="id" class="java.lang.Long"/>
+	<field name="veiculo" class="java.lang.String"/>
+	<field name="data_aluguel" class="java.sql.Date"/>
+	<field name="data_retorno" class="java.sql.Date"/>
+	<field name="valor_diaria" class="java.math.BigDecimal"/>
+	<field name="valor_total" class="java.math.BigDecimal"/>
+	<field name="pago" class="java.lang.Boolean"/>
+	<columnHeader height="22" splitType="Stretch">
+		<element kind="rectangle" uuid="a1b2c3d4-1111-4000-8000-000000000002" x="10" y="0" width="545" height="20" backcolor="#E2E8F0">
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" uuid="a1b2c3d4-1111-4000-8000-000000000003" x="14" y="2" width="35" height="16" fontName="SansSerif" fontSize="9.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Cód.]]></text>
+		</element>
+		<element kind="staticText" uuid="a1b2c3d4-1111-4000-8000-000000000004" x="52" y="2" width="185" height="16" fontName="SansSerif" fontSize="9.0" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Veículo (Placa)]]></text>
+		</element>
+		<element kind="staticText" uuid="a1b2c3d4-1111-4000-8000-000000000005" x="240" y="2" width="65" height="16" fontName="SansSerif" fontSize="9.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Retirada]]></text>
+		</element>
+		<element kind="staticText" uuid="a1b2c3d4-1111-4000-8000-000000000006" x="308" y="2" width="65" height="16" fontName="SansSerif" fontSize="9.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Devolução]]></text>
+		</element>
+		<element kind="staticText" uuid="a1b2c3d4-1111-4000-8000-000000000007" x="376" y="2" width="55" height="16" fontName="SansSerif" fontSize="9.0" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<text><![CDATA[Diária]]></text>
+		</element>
+		<element kind="staticText" uuid="a1b2c3d4-1111-4000-8000-000000000008" x="434" y="2" width="60" height="16" fontName="SansSerif" fontSize="9.0" bold="true" hTextAlign="Right" vTextAlign="Middle">
+			<text><![CDATA[Total]]></text>
+		</element>
+		<element kind="staticText" uuid="a1b2c3d4-1111-4000-8000-000000000009" x="498" y="2" width="54" height="16" fontName="SansSerif" fontSize="9.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Situação]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<element kind="textField" uuid="a1b2c3d4-1111-4000-8000-000000000010" x="14" y="2" width="35" height="16" fontName="SansSerif" fontSize="9.0" vTextAlign="Middle">
+				<expression><![CDATA["#" + $F{id}]]></expression>
+			</element>
+			<element kind="textField" uuid="a1b2c3d4-1111-4000-8000-000000000011" x="52" y="2" width="185" height="16" fontName="SansSerif" fontSize="9.0" vTextAlign="Middle">
+				<expression><![CDATA[$F{veiculo}]]></expression>
+			</element>
+			<element kind="textField" uuid="a1b2c3d4-1111-4000-8000-000000000012" x="240" y="2" width="65" height="16" fontName="SansSerif" fontSize="9.0" pattern="dd/MM/yyyy" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{data_aluguel}]]></expression>
+			</element>
+			<element kind="textField" uuid="a1b2c3d4-1111-4000-8000-000000000013" x="308" y="2" width="65" height="16" fontName="SansSerif" fontSize="9.0" pattern="dd/MM/yyyy" blankWhenNull="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{data_retorno}]]></expression>
+			</element>
+			<element kind="textField" uuid="a1b2c3d4-1111-4000-8000-000000000014" x="376" y="2" width="55" height="16" fontName="SansSerif" fontSize="9.0" pattern="R$ #,##0.00" hTextAlign="Right" vTextAlign="Middle">
+				<expression><![CDATA[$F{valor_diaria}]]></expression>
+			</element>
+			<element kind="textField" uuid="a1b2c3d4-1111-4000-8000-000000000015" x="434" y="2" width="60" height="16" fontName="SansSerif" fontSize="9.0" pattern="R$ #,##0.00" blankWhenNull="true" hTextAlign="Right" vTextAlign="Middle">
+				<expression><![CDATA[$F{valor_total}]]></expression>
+			</element>
+			<element kind="textField" uuid="a1b2c3d4-1111-4000-8000-000000000016" x="498" y="2" width="54" height="16" fontName="SansSerif" fontSize="8.5" bold="true" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[Boolean.TRUE.equals($F{pago}) ? "PAGO" : "A PAGAR"]]></expression>
+			</element>
+			<element kind="line" uuid="a1b2c3d4-1111-4000-8000-000000000017" x="10" y="19" width="545" height="1" forecolor="#CBD5E1"/>
+		</band>
+	</detail>
+	<noData height="22">
+		<element kind="staticText" uuid="a1b2c3d4-1111-4000-8000-000000000018" x="14" y="2" width="535" height="18" forecolor="#64748B" fontName="SansSerif" fontSize="9.0" italic="true" vTextAlign="Middle">
+			<text><![CDATA[Nenhum aluguel registrado para este cliente.]]></text>
+		</element>
+	</noData>
+</jasperReport>
