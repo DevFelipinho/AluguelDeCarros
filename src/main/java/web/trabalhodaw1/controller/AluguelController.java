@@ -26,6 +26,8 @@ import io.github.wimdeblauwe.htmx.spring.boot.mvc.HtmxRequest;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
+import web.trabalhodaw1.core.web.notification.NotificacaoSweetAlert2;
+import web.trabalhodaw1.core.web.notification.TipoNotificacaoSweetAlert2;
 import web.trabalhodaw1.core.web.pagination.PageWrapper;
 import web.trabalhodaw1.dto.aluguel.AluguelCreateRequest;
 import web.trabalhodaw1.dto.aluguel.AluguelDevolucaoRequest;
@@ -107,13 +109,55 @@ public class AluguelController {
             AluguelCreateRequest aluguel = new AluguelCreateRequest(
                     cliente.id(), form.carroId(), form.dataAluguel(), form.valorDiaria());
             aluguelService.registrarAluguel(aluguel);
-            redirect.addFlashAttribute("mensagem", "Aluguel registrado com sucesso! O veículo agora está ALUGADO.");
+            redirect.addFlashAttribute("notificacaoSA2", new NotificacaoSweetAlert2(
+                    "Aluguel registrado com sucesso! O veículo agora está ALUGADO.", TipoNotificacaoSweetAlert2.SUCCESS, 4000));
             return htmxRequest.isHtmxRequest() ? "redirect:htmx:location:/carros" : "redirect:/carros";
         } catch (IllegalStateException | IllegalArgumentException e) {
             resultado.addError(new FieldError("aluguelCreateRequest", "carroId", e.getMessage()));
             carregarDadosFormulario(model, cliente);
             model.addAttribute("aluguelCreateRequest", form);
             return htmxRequest.isHtmxRequest() ? "alugueis/create :: formulario" : "alugueis/create";
+        }
+    }
+
+    @GetMapping("/admin/novo")
+    public String abrirCadastroAdmin(@RequestParam(name = "carroId", required = false) Long carroId,
+                                     AluguelCreateRequest form,
+                                     HtmxRequest htmxRequest,
+                                     Model model) {
+        carregarDadosFormularioAdmin(model);
+        AluguelCreateRequest createRequest = new AluguelCreateRequest(
+                form != null ? form.clienteId() : null,
+                form != null && form.carroId() != null ? form.carroId() : carroId,
+                form != null && form.dataAluguel() != null ? form.dataAluguel() : LocalDate.now(),
+                form != null ? form.valorDiaria() : null
+        );
+        model.addAttribute("aluguelCreateRequest", createRequest);
+        return htmxRequest.isHtmxRequest() ? "alugueis/create-admin :: formulario" : "alugueis/create-admin";
+    }
+
+    @PostMapping("/admin")
+    public String cadastrarAdmin(@Valid AluguelCreateRequest form,
+                                 BindingResult resultado,
+                                 RedirectAttributes redirect,
+                                 HtmxRequest htmxRequest,
+                                 Model model) {
+        if (resultado.hasErrors()) {
+            carregarDadosFormularioAdmin(model);
+            model.addAttribute("aluguelCreateRequest", form);
+            return htmxRequest.isHtmxRequest() ? "alugueis/create-admin :: formulario" : "alugueis/create-admin";
+        }
+
+        try {
+            aluguelService.registrarAluguel(form);
+            redirect.addFlashAttribute("notificacaoSA2", new NotificacaoSweetAlert2(
+                    "Aluguel registrado com sucesso! O veículo agora está ALUGADO.", TipoNotificacaoSweetAlert2.SUCCESS, 4000));
+            return htmxRequest.isHtmxRequest() ? "redirect:htmx:location:/alugueis" : "redirect:/alugueis";
+        } catch (IllegalStateException | IllegalArgumentException e) {
+            resultado.addError(new FieldError("aluguelCreateRequest", "carroId", e.getMessage()));
+            carregarDadosFormularioAdmin(model);
+            model.addAttribute("aluguelCreateRequest", form);
+            return htmxRequest.isHtmxRequest() ? "alugueis/create-admin :: formulario" : "alugueis/create-admin";
         }
     }
 
@@ -148,8 +192,9 @@ public class AluguelController {
 
         try {
             AluguelResponse atualizado = aluguelService.registrarDevolucao(id, form);
-            redirect.addFlashAttribute("mensagem", "Devolução registrada com sucesso! Total: R$ " +
-                    atualizado.valorTotal() + " (PAGO). Veículo liberado para locações.");
+            redirect.addFlashAttribute("notificacaoSA2", new NotificacaoSweetAlert2(
+                    "Devolução registrada com sucesso! Total: R$ " + atualizado.valorTotal() +
+                            " (PAGO). Veículo liberado para locações.", TipoNotificacaoSweetAlert2.SUCCESS, 4000));
             return htmxRequest.isHtmxRequest() ? "redirect:htmx:location:/alugueis" : "redirect:/alugueis";
         } catch (IllegalArgumentException | IllegalStateException e) {
             resultado.addError(new FieldError("aluguelDevolucaoRequest", "dataRetorno", e.getMessage()));
@@ -164,7 +209,8 @@ public class AluguelController {
                            RedirectAttributes redirect,
                            HtmxRequest htmxRequest) {
         aluguelService.cancelar(id);
-        redirect.addFlashAttribute("mensagem", "Aluguel cancelado com sucesso!");
+        redirect.addFlashAttribute("notificacaoSA2", new NotificacaoSweetAlert2(
+                "Aluguel cancelado com sucesso!", TipoNotificacaoSweetAlert2.SUCCESS, 4000));
         return htmxRequest.isHtmxRequest() ? "redirect:htmx:location:/alugueis" : "redirect:/alugueis";
     }
 
@@ -172,5 +218,10 @@ public class AluguelController {
         List<CarroResponse> carrosDisponiveis = carroService.listarDisponiveis();
         model.addAttribute("cliente", cliente);
         model.addAttribute("carrosDisponiveis", carrosDisponiveis);
+    }
+
+    private void carregarDadosFormularioAdmin(Model model) {
+        model.addAttribute("clientes", clienteService.listarTodosAtivos());
+        model.addAttribute("carrosDisponiveis", carroService.listarDisponiveis());
     }
 }

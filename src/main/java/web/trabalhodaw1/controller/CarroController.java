@@ -21,6 +21,8 @@ import io.github.wimdeblauwe.htmx.spring.boot.mvc.HtmxRequest;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
+import web.trabalhodaw1.core.web.notification.NotificacaoSweetAlert2;
+import web.trabalhodaw1.core.web.notification.TipoNotificacaoSweetAlert2;
 import web.trabalhodaw1.core.web.pagination.PageWrapper;
 import web.trabalhodaw1.dto.carro.CarroCreateRequest;
 import web.trabalhodaw1.dto.carro.CarroResponse;
@@ -73,7 +75,8 @@ public class CarroController {
         }
         try {
             carroService.salvar(form);
-            redirect.addFlashAttribute("mensagem", "Carro cadastrado com sucesso!");
+            redirect.addFlashAttribute("notificacaoSA2",
+                    new NotificacaoSweetAlert2("Carro cadastrado com sucesso!", TipoNotificacaoSweetAlert2.SUCCESS, 4000));
             return htmxRequest.isHtmxRequest() ? "redirect:htmx:location:/carros" : "redirect:/carros";
         } catch (IllegalArgumentException e) {
             resultado.addError(new FieldError("carroCreateRequest", "placa", e.getMessage()));
@@ -105,7 +108,8 @@ public class CarroController {
         }
         try {
             carroService.atualizar(id, request);
-            redirect.addFlashAttribute("mensagem", "Carro alterado com sucesso!");
+            redirect.addFlashAttribute("notificacaoSA2",
+                    new NotificacaoSweetAlert2("Carro alterado com sucesso!", TipoNotificacaoSweetAlert2.SUCCESS, 4000));
             return htmxRequest.isHtmxRequest() ? "redirect:htmx:location:/carros" : "redirect:/carros";
         } catch (IllegalArgumentException e) {
             resultado.addError(new FieldError("request", "placa", e.getMessage()));
@@ -119,7 +123,8 @@ public class CarroController {
                           RedirectAttributes redirect,
                           HtmxRequest htmxRequest) {
         carroService.remover(id);
-        redirect.addFlashAttribute("mensagem", "Carro removido com sucesso!");
+        redirect.addFlashAttribute("notificacaoSA2",
+                new NotificacaoSweetAlert2("Carro removido com sucesso!", TipoNotificacaoSweetAlert2.SUCCESS, 4000));
         return htmxRequest.isHtmxRequest() ? "redirect:htmx:location:/carros" : "redirect:/carros";
     }
 }

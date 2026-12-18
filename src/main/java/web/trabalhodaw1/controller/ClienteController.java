@@ -21,6 +21,8 @@ import io.github.wimdeblauwe.htmx.spring.boot.mvc.HtmxRequest;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
+import web.trabalhodaw1.core.web.notification.NotificacaoSweetAlert2;
+import web.trabalhodaw1.core.web.notification.TipoNotificacaoSweetAlert2;
 import web.trabalhodaw1.core.web.pagination.PageWrapper;
 import web.trabalhodaw1.dto.cliente.ClienteCreateRequest;
 import web.trabalhodaw1.dto.cliente.ClienteResponse;
@@ -73,7 +75,8 @@ public class ClienteController {
         }
         try {
             clienteService.salvar(form);
-            redirect.addFlashAttribute("mensagem", "Cliente cadastrado com sucesso!");
+            redirect.addFlashAttribute("notificacaoSA2",
+                    new NotificacaoSweetAlert2("Cliente cadastrado com sucesso!", TipoNotificacaoSweetAlert2.SUCCESS, 4000));
             return htmxRequest.isHtmxRequest() ? "redirect:htmx:location:/login" : "redirect:/login";
         } catch (IllegalArgumentException e) {
             resultado.addError(new FieldError("clienteCreateRequest", "cnh", e.getMessage()));
@@ -105,7 +108,8 @@ public class ClienteController {
         }
         try {
             clienteService.atualizar(id, request);
-            redirect.addFlashAttribute("mensagem", "Cliente alterado com sucesso!");
+            redirect.addFlashAttribute("notificacaoSA2",
+                    new NotificacaoSweetAlert2("Cliente alterado com sucesso!", TipoNotificacaoSweetAlert2.SUCCESS, 4000));
             return htmxRequest.isHtmxRequest() ? "redirect:htmx:location:/clientes" : "redirect:/clientes";
         } catch (IllegalArgumentException e) {
             resultado.addError(new FieldError("request", "cnh", e.getMessage()));
@@ -119,7 +123,8 @@ public class ClienteController {
                           RedirectAttributes redirect,
                           HtmxRequest htmxRequest) {
         clienteService.remover(id);
-        redirect.addFlashAttribute("mensagem", "Cliente removido com sucesso!");
+        redirect.addFlashAttribute("notificacaoSA2",
+                new NotificacaoSweetAlert2("Cliente removido com sucesso!", TipoNotificacaoSweetAlert2.SUCCESS, 4000));
         return htmxRequest.isHtmxRequest() ? "redirect:htmx:location:/clientes" : "redirect:/clientes";
     }
 }
